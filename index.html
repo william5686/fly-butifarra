@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <!-- Etiquetas PWA requeridas -->
-    <meta name="theme-color" content="#0f172a">
-    <title>Flappy Sandwich Bird</title>
+    <meta name="theme-color" content="#0284c7">
+    <title>Flappy Butifarra</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome for icons -->
@@ -15,8 +14,7 @@
     
     <!-- Conexión al Manifiesto e Iconos -->
     <link rel="manifest" href="manifest.json">
-   <link rel="apple-touch-icon" href="android/launchericon-192x192.png">
-    
+    <link rel="apple-touch-icon" href="icon-192x192.png">
 
     <style>
         body {
@@ -34,7 +32,7 @@
 <body class="h-screen w-screen flex flex-col items-center justify-center overflow-hidden m-0 p-0">
 
     <!-- Game Container -->
-    <div class="relative w-full max-w-md h-full max-h-[850px] bg-sky-400 flex flex-col shadow-2xl overflow-hidden select-none sm:rounded-3xl border-4 border-slate-700">
+    <div class="relative w-full max-w-md h-full max-h-[850px] bg-sky-400 flex flex-col shadow-2xl overflow-hidden select-none sm:rounded-3xl border-4 border-amber-700">
         
         <!-- Top HUD (Score display) -->
         <div id="hud" class="absolute top-0 left-0 w-full p-6 flex justify-between items-center z-20 pointer-events-none">
@@ -47,29 +45,35 @@
         </div>
 
         <!-- Start Screen Overlay -->
-        <div id="start-screen" class="absolute inset-0 bg-gradient-to-b from-sky-500/80 to-blue-900/90 backdrop-blur-sm z-30 flex flex-col items-center justify-center p-6 text-center">
-            <div class="w-20 h-20 bg-amber-400 rounded-3xl flex items-center justify-center text-4xl shadow-2xl mb-4 animate-bounce border-2 border-white">
-                🥪
+        <div id="start-screen" class="absolute inset-0 bg-gradient-to-b from-sky-500/85 to-teal-900/90 backdrop-blur-sm z-30 flex flex-col items-center justify-center p-6 text-center">
+            <div class="w-24 h-24 bg-amber-100 rounded-3xl flex items-center justify-center shadow-2xl mb-4 animate-bounce border-4 border-amber-400">
+                <!-- Mini ilustración SVG de Butifarra para el inicio -->
+                <svg width="64" height="64" viewBox="0 0 64 64">
+                    <path d="M12 32 L6 26 M12 32 L6 38 M52 32 L58 26 M52 32 L58 38" stroke="#fef3c7" stroke-width="3" stroke-linecap="round"/>
+                    <ellipse cx="32" cy="32" rx="20" ry="13" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2.5"/>
+                    <ellipse cx="28" cy="27" rx="10" ry="3" fill="#f87171" opacity="0.6"/>
+                    <circle cx="38" cy="29" r="3" fill="white"/>
+                    <circle cx="39" cy="29" r="1.5" fill="black"/>
+                </svg>
             </div>
             <h1 class="text-4xl sm:text-5xl font-black text-white tracking-tight drop-shadow-md mb-1">
-                Flappy Sandwich
+                Flappy Butifarra
             </h1>
-            <!-- 📍 CRÉDITOS AÑADIDOS A TU NOMBRE -->
-            <div class="text-sm text-yellow-400 font-bold mb-2">Creado por: William Estrada Santis </div>
+            <div class="text-sm text-yellow-300 font-bold mb-2">Creado por: William Estrada Santis</div>
 
-            <p class="text-sky-200 text-xs sm:text-sm max-w-xs mb-8">
-                Toca la pantalla o presiona Espacio para volar y esquivar los obstáculos.
+            <p class="text-sky-100 text-xs sm:text-sm max-w-xs mb-8">
+                Toca la pantalla o presiona Espacio para volar entre las palmeras.
             </p>
-            <button onclick="startGame()" class="w-full max-w-xs bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-black py-4 px-8 rounded-2xl shadow-xl transition transform active:scale-95 text-lg border-2 border-amber-200 flex items-center justify-center gap-2">
-                <i class="fa-solid fa-play"></i> Jugar Ahora
+            <button onclick="startGame()" class="w-full max-w-xs bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-black py-4 px-8 rounded-2xl shadow-xl transition transform active:scale-95 text-lg border-2 border-amber-200 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> ¡Jugar Ahora!
             </button>
         </div>
 
         <!-- Game Over Screen Overlay -->
         <div id="gameover-screen" class="absolute inset-0 bg-black/70 backdrop-blur-md z-30 hidden flex flex-col items-center justify-center p-6 text-center animate-fade-in">
             <div class="bg-slate-900 border border-slate-700 w-full max-w-xs rounded-3xl p-6 shadow-2xl text-white flex flex-col items-center">
-                <div class="text-4xl mb-1">💥</div>
-                <h2 class="text-2xl font-black text-red-500 mb-4">¡Game Over!</h2>
+                <div class="text-4xl mb-1">🌴💥</div>
+                <h2 class="text-2xl font-black text-red-500 mb-4">¡Te estrellaste!</h2>
                 
                 <div class="grid grid-cols-2 gap-3 w-full mb-6">
                     <div class="bg-slate-800 p-3 rounded-2xl border border-slate-700">
@@ -82,7 +86,7 @@
                     </div>
                 </div>
 
-                <!-- Rewarded Ad simulation button -->
+                <!-- Rewarded Ad button -->
                 <button id="revive-btn" onclick="watchAdToRevive()" class="w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold py-3 px-4 rounded-2xl shadow-lg transition transform active:scale-95 text-xs flex items-center justify-center gap-2 mb-3 border border-emerald-300/40">
                     <i class="fa-solid fa-video text-sm"></i> Ver Anuncio para Revivir (+1 Oportunidad)
                 </button>
@@ -93,17 +97,17 @@
             </div>
         </div>
 
-        <!-- Simulated Ad Modal -->
+        <!-- Simulated Ad Modal (Se reemplazará por AdMob real en Capacitor) -->
         <div id="ad-modal" class="absolute inset-0 bg-black/90 z-50 hidden flex flex-col items-center justify-center p-6 text-center">
             <div class="bg-slate-900 border border-slate-800 p-6 rounded-3xl max-w-xs w-full flex flex-col items-center">
                 <div class="text-xs uppercase bg-amber-500/20 text-amber-400 font-bold px-3 py-1 rounded-full mb-4">
-                    Anuncio Patrocinado (Simulado)
+                    Anuncio Patrocinado
                 </div>
                 <div class="w-full h-36 bg-slate-800 rounded-2xl mb-4 flex items-center justify-center relative overflow-hidden">
-                    <div class="absolute inset-0 bg-gradient-to-tr from-purple-600/30 to-pink-600/30"></div>
+                    <div class="absolute inset-0 bg-gradient-to-tr from-emerald-600/30 to-amber-600/30"></div>
                     <div class="text-white font-bold text-sm z-10 flex flex-col items-center gap-2">
-                        <i class="fa-solid fa-gamepad text-3xl text-amber-400 animate-bounce"></i>
-                        <span>¡Descubre el nuevo RPG espacial!</span>
+                        <i class="fa-solid fa-sun text-3xl text-amber-400 animate-spin"></i>
+                        <span>Preparando tu segunda oportunidad...</span>
                     </div>
                 </div>
                 <p id="ad-timer" class="text-slate-400 text-xs mb-4">El anuncio terminará en 3s...</p>
@@ -140,29 +144,31 @@
         let gameState = STATE_START;
 
         let score = 0;
-        let highScore = localStorage.getItem('flappy_sandwich_highscore') || 0;
+        let highScore = localStorage.getItem('flappy_butifarra_highscore') || 0;
         document.getElementById('high-score').innerText = highScore;
 
+        // Jugador: Butifarra
         let bird = {
             x: canvas.width * 0.25,
             y: canvas.height * 0.5,
-            radius: 22,
+            radius: 20,
             gravity: 0.35,
             lift: -7.5,
             velocity: 0,
             rotation: 0
         };
 
+        // Obstáculos: Palmeras
         let pipes = [];
-        let pipeWidth = 65;
-        let pipeGap = 160;
+        let pipeWidth = 54;
+        let pipeGap = 165;
         let pipeSpeed = 3.2;
         let frameCount = 0;
         let hasRevived = false;
 
         let particles = [];
 
-        function createParticles(x, y, color = '#f59e0b') {
+        function createParticles(x, y, color = '#fde047') {
             for (let i = 0; i < 6; i++) {
                 particles.push({
                     x: x,
@@ -196,7 +202,7 @@
         function flap() {
             if (gameState === STATE_PLAYING) {
                 bird.velocity = bird.lift;
-                createParticles(bird.x, bird.y, '#fbbf24');
+                createParticles(bird.x - 10, bird.y, '#fef08a');
             } else if (gameState === STATE_START) {
                 startGame();
             }
@@ -219,8 +225,8 @@
         }, { passive: false });
 
         function spawnPipe() {
-            const minHeight = 60;
-            const maxHeight = canvas.height - pipeGap - 140;
+            const minHeight = 70;
+            const maxHeight = canvas.height - pipeGap - 150;
             const topHeight = Math.floor(Math.random() * (maxHeight - minHeight + 1)) + minHeight;
 
             pipes.push({
@@ -233,7 +239,7 @@
 
         function watchAdToRevive() {
             if (hasRevived) {
-                showToast('Ya has usado tu revivir en esta partida.');
+                showToast('Ya usaste tu oportunidad en esta partida.');
                 return;
             }
 
@@ -262,7 +268,7 @@
                     pipes = pipes.filter(p => p.x > canvas.width * 0.4);
                     
                     gameState = STATE_PLAYING;
-                    showToast('¡Has revivido con éxito! 🥪🎉');
+                    showToast('¡A volar otra vez! 🌴🎉');
                 }
             }, 1000);
         }
@@ -283,7 +289,7 @@
             
             if (score > highScore) {
                 highScore = score;
-                localStorage.setItem('flappy_sandwich_highscore', highScore);
+                localStorage.setItem('flappy_butifarra_highscore', highScore);
                 document.getElementById('high-score').innerText = highScore;
             }
 
@@ -305,8 +311,9 @@
                 bird.y += bird.velocity;
                 bird.rotation = Math.min(Math.PI / 4, Math.max(-Math.PI / 4, bird.velocity * 0.08));
 
-                if (bird.y + bird.radius >= canvas.height - 40) {
-                    bird.y = canvas.height - 40 - bird.radius;
+                // Colisión con la arena y el cielo
+                if (bird.y + bird.radius >= canvas.height - 45) {
+                    bird.y = canvas.height - 45 - bird.radius;
                     gameOver();
                 }
                 if (bird.y - bird.radius <= 0) {
@@ -314,7 +321,7 @@
                     bird.velocity = 0;
                 }
 
-                if (frameCount % 110 === 0) {
+                if (frameCount % 115 === 0) {
                     spawnPipe();
                 }
 
@@ -325,18 +332,19 @@
                         pipes[i].passed = true;
                         score++;
                         document.getElementById('current-score').innerText = score;
-                        createParticles(bird.x, bird.y, '#38bdf8');
+                        createParticles(bird.x, bird.y, '#34d399');
                     }
 
+                    // Detección de colisión con palmeras
                     if (
-                        bird.x + bird.radius > pipes[i].x &&
-                        bird.x - bird.radius < pipes[i].x + pipeWidth &&
-                        (bird.y - bird.radius < pipes[i].top || bird.y + bird.radius > canvas.height - pipes[i].bottom)
+                        bird.x + bird.radius - 4 > pipes[i].x &&
+                        bird.x - bird.radius + 4 < pipes[i].x + pipeWidth &&
+                        (bird.y - bird.radius + 4 < pipes[i].top || bird.y + bird.radius - 4 > canvas.height - pipes[i].bottom)
                     ) {
                         gameOver();
                     }
 
-                    if (pipes[i].x + pipeWidth < 0) {
+                    if (pipes[i].x + pipeWidth < -40) {
                         pipes.splice(i, 1);
                     }
                 }
@@ -355,48 +363,118 @@
             }
         }
 
+        // Función auxiliar para dibujar hojas de palmera en las puntas de los obstáculos
+        function drawPalmLeaves(centerX, tipY, isTop) {
+            ctx.save();
+            ctx.translate(centerX, tipY);
+            if (isTop) ctx.scale(1, -1); // Invertir hojas para la palmera superior
+
+            // Dibujar 4 frondas (hojas) curvas
+            const leafAngles = [-0.8, -0.35, 0.35, 0.8];
+            leafAngles.forEach((angle, idx) => {
+                ctx.save();
+                ctx.rotate(angle);
+                ctx.fillStyle = idx % 2 === 0 ? '#15803d' : '#16a34a';
+                ctx.strokeStyle = '#14532d';
+                ctx.lineWidth = 2;
+
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(22, -18, 44, 8);
+                ctx.quadraticCurveTo(20, -4, 0, 4);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+            });
+
+            // Cocos en el centro de la copa
+            ctx.fillStyle = '#451a03';
+            ctx.beginPath();
+            ctx.arc(-6, 4, 5, 0, Math.PI * 2);
+            ctx.arc(6, 4, 5, 0, Math.PI * 2);
+            ctx.arc(0, 8, 5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        // Renderizado del juego
         function draw() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            ctx.fillStyle = '#38bdf8';
+            // Cielo degradado caribeño
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            skyGrad.addColorStop(0, '#0284c7');
+            skyGrad.addColorStop(0.7, '#38bdf8');
+            skyGrad.addColorStop(1, '#bae6fd');
+            ctx.fillStyle = skyGrad;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+            // Sol tropical suave al fondo
+            ctx.fillStyle = 'rgba(254, 240, 138, 0.4)';
             ctx.beginPath();
-            ctx.arc(60, 100, 30, 0, Math.PI * 2);
-            ctx.arc(90, 90, 40, 0, Math.PI * 2);
-            ctx.arc(120, 105, 25, 0, Math.PI * 2);
+            ctx.arc(canvas.width - 70, 95, 45, 0, Math.PI * 2);
             ctx.fill();
 
+            // Nubes decorativas
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
             ctx.beginPath();
-            ctx.arc(canvas.width - 80, 220, 35, 0, Math.PI * 2);
-            ctx.arc(canvas.width - 50, 210, 45, 0, Math.PI * 2);
+            ctx.arc(60, 110, 28, 0, Math.PI * 2);
+            ctx.arc(90, 100, 36, 0, Math.PI * 2);
+            ctx.arc(120, 112, 24, 0, Math.PI * 2);
             ctx.fill();
 
+            // Dibujar Obstáculos (Palmeras)
             pipes.forEach(pipe => {
-                ctx.fillStyle = '#16a34a'; 
-                ctx.fillRect(pipe.x - 4, 0, pipeWidth + 8, pipe.top);
-                ctx.fillStyle = '#22c55e';
-                ctx.fillRect(pipe.x, 0, pipeWidth, pipe.top - 15);
-                
-                ctx.fillStyle = '#15803d';
-                ctx.fillRect(pipe.x - 6, pipe.top - 20, pipeWidth + 12, 20);
+                const centerX = pipe.x + pipeWidth / 2;
 
+                // --- PALMERA SUPERIOR ---
+                // Tronco marrón
+                ctx.fillStyle = '#78350f';
+                ctx.fillRect(pipe.x, 0, pipeWidth, pipe.top);
+                ctx.fillStyle = '#92400e';
+                ctx.fillRect(pipe.x + 6, 0, pipeWidth - 12, pipe.top);
+
+                // Anillos de textura del tronco de palmera
+                ctx.strokeStyle = '#451a03';
+                ctx.lineWidth = 2;
+                for (let y = 15; y < pipe.top - 10; y += 22) {
+                    ctx.beginPath();
+                    ctx.moveTo(pipe.x, y);
+                    ctx.quadraticCurveTo(centerX, y + 6, pipe.x + pipeWidth, y);
+                    ctx.stroke();
+                }
+                // Copa de hojas en la punta
+                drawPalmLeaves(centerX, pipe.top, true);
+
+                // --- PALMERA INFERIOR ---
                 let bottomY = canvas.height - pipe.bottom;
-                ctx.fillStyle = '#16a34a';
-                ctx.fillRect(pipe.x - 4, bottomY + 15, pipeWidth + 8, pipe.bottom);
-                ctx.fillStyle = '#22c55e';
-                ctx.fillRect(pipe.x, bottomY + 15, pipeWidth, pipe.bottom);
-                
-                ctx.fillStyle = '#15803d';
-                ctx.fillRect(pipe.x - 6, bottomY, pipeWidth + 12, 20);
+                ctx.fillStyle = '#78350f';
+                ctx.fillRect(pipe.x, bottomY, pipeWidth, pipe.bottom);
+                ctx.fillStyle = '#92400e';
+                ctx.fillRect(pipe.x + 6, bottomY, pipeWidth - 12, pipe.bottom);
+
+                for (let y = bottomY + 15; y < canvas.height - 45; y += 22) {
+                    ctx.beginPath();
+                    ctx.moveTo(pipe.x, y);
+                    ctx.quadraticCurveTo(centerX, y - 6, pipe.x + pipeWidth, y);
+                    ctx.stroke();
+                }
+                // Copa de hojas en la punta superior del tronco inferior
+                drawPalmLeaves(centerX, bottomY, false);
             });
 
-            ctx.fillStyle = '#ca8a04'; 
-            ctx.fillRect(0, canvas.height - 40, canvas.width, 40);
-            ctx.fillStyle = '#eab308';
-            ctx.fillRect(0, canvas.height - 40, canvas.width, 12);
+            // Dibujar Suelo (Playa / Arena dorada y borde de mar)
+            ctx.fillStyle = '#0ea5e9'; // Línea de orilla del mar al fondo
+            ctx.fillRect(0, canvas.height - 52, canvas.width, 8);
 
+            ctx.fillStyle = '#eab308'; // Arena base
+            ctx.fillRect(0, canvas.height - 45, canvas.width, 45);
+            ctx.fillStyle = '#fef08a'; // Arena iluminada superior
+            ctx.fillRect(0, canvas.height - 45, canvas.width, 14);
+
+            // Partículas de vuelo
             particles.forEach(p => {
                 ctx.save();
                 ctx.globalAlpha = p.alpha;
@@ -407,14 +485,68 @@
                 ctx.restore();
             });
 
+            // --- DIBUJAR PERSONAJE: BUTIFARRA VOLADORA ---
             ctx.save();
             ctx.translate(bird.x, bird.y);
             ctx.rotate(bird.rotation);
 
-            ctx.font = '42px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText('🥪', 0, 0);
+            // 1. Nudos de pita/hilo en ambos extremos de la butifarra
+            ctx.strokeStyle = '#fef3c7';
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            // Nudo izquierdo
+            ctx.beginPath();
+            ctx.moveTo(-20, 0); ctx.lineTo(-27, -6);
+            ctx.moveTo(-20, 0); ctx.lineTo(-27, 6);
+            ctx.stroke();
+            // Nudo derecho
+            ctx.beginPath();
+            ctx.moveTo(20, 0); ctx.lineTo(27, -5);
+            ctx.moveTo(20, 0); ctx.lineTo(27, 5);
+            ctx.stroke();
+
+            // 2. Cuerpo gordito de la butifarra
+            ctx.fillStyle = '#b91c1c'; // Rojo embutido cocido
+            ctx.strokeStyle = '#7f1d1d';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 21, 14, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // 3. Brillo y textura especiada de la butifarra
+            ctx.fillStyle = '#f87171';
+            ctx.beginPath();
+            ctx.ellipse(-3, -6, 10, 3, -0.1, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Puntos de pimienta/grasa típicos
+            ctx.fillStyle = '#fecaca';
+            ctx.beginPath();
+            ctx.arc(-8, 3, 1.5, 0, Math.PI * 2);
+            ctx.arc(2, 5, 1.8, 0, Math.PI * 2);
+            ctx.arc(-2, -1, 1.3, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 4. Alita blanca animada
+            const wingOffset = Math.sin(frameCount * 0.3) * 3;
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.ellipse(-4, 2 + wingOffset, 8, 5, -0.3, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // 5. Ojo expresivo mirando hacia adelante
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(10, -3, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath();
+            ctx.arc(11.5, -3, 2.2, 0, Math.PI * 2);
+            ctx.fill();
 
             ctx.restore();
         }
@@ -428,9 +560,6 @@
         window.onload = function() {
             loop();
         };
-        if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js');
-}
     </script>
 </body>
 </html>
